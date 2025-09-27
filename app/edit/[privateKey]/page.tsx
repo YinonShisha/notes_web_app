@@ -4,9 +4,11 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { get, edit } from '@/api/actions';
 import Editor from '@/components/editor';
+import 'bootstrap-icons/font/bootstrap-icons.css';
 
 export default function Edit() {
     const { privateKey } = useParams<{privateKey: string}>();
+    const publicKey = atob(privateKey.split('.')[1])
     const [state, setState] = useState<'loading' | 'editing' | 'saving' | 'failed'>('loading');
     const [currentContent, setCurrentContent] = useState('');
     const [savedContent, setSavedContent] = useState('');
@@ -28,7 +30,7 @@ export default function Edit() {
 
     useEffect(() => {
         async function getContent() {
-            const content = await get(atob(privateKey.split('.')[1]));
+            const content = await get(publicKey);
             setSavedContent(content);
             setCurrentContent(content);
             setState('editing');
@@ -48,8 +50,9 @@ export default function Edit() {
         <div>
             <Editor content={currentContent} onContentChange={handleCurrentContentChange} />
             <button disabled={state === 'saving' || currentContent === savedContent} onClick={handleSave} >
-                save
+                <i className="bi bi-floppy"></i>
             </button>
+            <a href={`/v/${publicKey}`}><i className="bi bi-eye"></i></a>
         </div>
     )
 }
