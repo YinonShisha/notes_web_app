@@ -1,6 +1,8 @@
 'use client'
 
 import Editor from '@/components/editor';
+import Loading from '@/components/loading';
+
 import { useState } from 'react';
 import { create } from '../api/actions';
 import 'bootstrap-icons/font/bootstrap-icons.css';
@@ -33,4 +35,7 @@ export default function Home() {
             </div>
         );
     }
+    return (
+        <Loading />
+    )
 }

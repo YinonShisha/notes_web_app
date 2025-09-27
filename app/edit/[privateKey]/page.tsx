@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { get, edit } from '@/api/actions';
 import Editor from '@/components/editor';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import Loading from '@/components/loading';
 
 export default function Edit() {
     const { privateKey } = useParams<{privateKey: string}>();
@@ -39,7 +40,7 @@ export default function Edit() {
     }, []);
 
     if (state === 'loading') {
-        return <div>loading</div>
+        return <Loading />
     }
 
     if (state === 'failed') {
